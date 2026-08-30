@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Auth\PartialSignupController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Auth;
@@ -18,7 +19,6 @@ Route::post('/partial-signups', [PartialSignupController::class, 'store'])->name
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 
 Route::middleware(['auth', 'user.active', 'verified'])->group(function (): void {
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
+    Route::get('/dashboard', [AccountController::class, 'show'])->name('dashboard');
+    Route::post('/account/deactivate', [AccountController::class, 'deactivate'])->name('account.deactivate');
 });

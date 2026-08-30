@@ -22,8 +22,10 @@ return [
     | Public Domain
     |--------------------------------------------------------------------------
     |
-    | Used in structured data (JSON-LD) and copy that mentions the site's
-    | public domain. Does not affect routing.
+    | The bare public hostname for this install (no scheme). Rendered in the
+    | site footer today, and a single place to read from as you grow into
+    | canonical URLs, sitemap generation, or transactional email templates.
+    | Does not affect routing.
     |
     */
 

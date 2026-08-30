@@ -78,10 +78,12 @@ class RegisterController extends Controller
         ]);
     }
 
+    /**
+     * Once a real account exists, close out any partial-signup row we captured
+     * for that email while the visitor was still filling in the form.
+     */
     protected function registered(Request $request, User $user): void
     {
-        $source = trim((string) ($request->input('signup_source') ?: $request->input('utm_source') ?: 'website'));
-
         PartialSignup::query()
             ->where('email', $user->email)
             ->whereNull('converted_at')

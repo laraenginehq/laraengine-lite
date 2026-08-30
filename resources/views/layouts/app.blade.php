@@ -9,16 +9,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="robots" content="@yield('robots', $isPublicMarketingPage ? 'index, follow' : 'noindex, nofollow')">
-    <meta name="description" content="@yield('meta_description', $appName.' is a Laravel 13 starter kit demo: authentication, a scoring/membership workflow pattern, and a Bootstrap UI shell out of the box.')">
+    <meta name="description" content="@yield('meta_description', $appName.' is a free Laravel 13 starter kit: Bootstrap auth scaffolding, account deactivation, honeypot-protected signups, and a queue-worker heartbeat, ready to build on.')">
     <link rel="canonical" href="@yield('canonical', url()->current())">
     <meta property="og:site_name" content="{{ $appName }}">
     <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:title" content="@yield('og_title', trim($__env->yieldContent('title', $appName)))">
-    <meta property="og:description" content="@yield('og_description', trim($__env->yieldContent('meta_description', $appName.' is a Laravel 13 starter kit demo.')))">
+    <meta property="og:description" content="@yield('og_description', trim($__env->yieldContent('meta_description', $appName.' is a free Laravel 13 starter kit.')))">
     <meta property="og:url" content="@yield('canonical', url()->current())">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@yield('og_title', trim($__env->yieldContent('title', $appName)))">
-    <meta name="twitter:description" content="@yield('og_description', trim($__env->yieldContent('meta_description', $appName.' is a Laravel 13 starter kit demo.')))">
+    <meta name="twitter:description" content="@yield('og_description', trim($__env->yieldContent('meta_description', $appName.' is a free Laravel 13 starter kit.')))">
     <title>@yield('title', $appName)</title>
     <style>
         .skip-link {
@@ -104,7 +104,8 @@
                 <div>
                     <div class="fw-semibold">{{ $appName }}</div>
                     <div class="small text-secondary marketing-footer__tagline">
-                        <span>A Laravel 13 starter kit demo.</span>
+                        <span>{{ config('laraengine.domain') }}</span>
+                        <span>A free Laravel 13 starter kit.</span>
                         @if($footerSeoPhrase !== '')
                             <span>{{ $footerSeoPhrase }}</span>
                         @endif

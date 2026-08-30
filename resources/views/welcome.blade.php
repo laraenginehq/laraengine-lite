@@ -71,8 +71,8 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="8 12.5 11 15.5 16 9"></polyline></svg>
                 </div>
                 <div class="mkt-eyebrow mkt-eyebrow--accent">Config-driven branding</div>
-                <h2 class="h4 mb-3">Rebrand through four env vars.</h2>
-                <p class="text-secondary mb-0">App name and domain are read from <code>config/laraengine.php</code>, not hardcoded - set two environment variables and every page title, meta tag, and footer mention updates.</p>
+                <h2 class="h4 mb-3">Rebrand through two env vars.</h2>
+                <p class="text-secondary mb-0">App name and domain are read from <code>config/laraengine.php</code>, not hardcoded - set <code>LARAENGINE_APP_NAME</code> and <code>LARAENGINE_DOMAIN</code> and every page title, meta tag, and footer mention updates.</p>
             </div>
         </div>
     </section>
