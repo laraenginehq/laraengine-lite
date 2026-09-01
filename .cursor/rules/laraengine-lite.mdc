@@ -1,0 +1,25 @@
+---
+description: LaraEngine Lite project conventions for AI-assisted development
+alwaysApply: true
+---
+
+Read `AGENTS.md` at the repo root for the full guide, then `docs/architecture.md`
+and `docs/conventions.md`.
+
+This is a small, conventional, documented Laravel 13 foundation — a running,
+tested app, not a skeleton. Extend it; don't invent new structure.
+
+Rules:
+
+- `declare(strict_types=1);` in every PHP file. Currently 100%.
+- Conventional Laravel only: Blade (no Livewire/Inertia/SPA), database queues (no
+  Redis/Horizon). If a task seems to need one, stop and ask.
+- Thin controllers. Non-trivial logic in a small dedicated class under `app/`.
+- Type parameters, returns, and properties. PHPStan level 8 must stay at zero
+  errors. Do not weaken `phpstan.neon` or `pint.json` — fix the code.
+- New behaviour and bug fixes need a Pest test matching the nearest existing one.
+- The human owns architecture decisions — propose and confirm before implementing.
+- Use `config()`, never `env()` outside a config file. Update `docs/` when a
+  pattern changes.
+
+Verify with: `vendor/bin/pest`, `vendor/bin/phpstan analyse`, `vendor/bin/pint --test`.
